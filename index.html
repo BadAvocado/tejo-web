@@ -2,7 +2,7 @@
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tejo — bot de Discord con IA</title>
-<style>body{font-family:system-ui,sans-serif;background:#0d1512;color:#e8f0ea;margin:0;padding:3rem 1.5rem;line-height:1.6}main{max-width:42rem;margin:auto}h1{font-size:2.5rem}section{margin-top:2rem}.precio{background:#16241c;border-radius:1rem;padding:1rem 1.5rem;margin:.75rem 0}a{color:#8fd0a8}</style>
+<style>body{font-family:system-ui,sans-serif;background:#0d1512;color:#e8f0ea;margin:0;padding:3rem 1.5rem;line-height:1.6}main{max-width:42rem;margin:auto}h1{font-size:2.5rem}section{margin-top:2rem}.precio{background:#16241c;border-radius:1rem;padding:1rem 1.5rem;margin:.75rem 0}a{color:#8fd0a8}.boton{display:inline-block;background:#2e7d32;color:#fff;padding:.6rem 1.2rem;border-radius:.6rem;text-decoration:none;margin:.3rem .3rem 0 0}input{background:#0d1512;color:#e8f0ea;border:1px solid #35503f;border-radius:.5rem;padding:.6rem;width:100%;box-sizing:border-box}</style>
 </head>
 <body><main>
 <h1>🌿 Tejo</h1>
@@ -20,6 +20,22 @@
 <div class="precio"><strong>Lite — 2 €/mes</strong> — más respuestas al día.</div>
 <div class="precio"><strong>Pro — 6 €/mes</strong> — el modelo mejor y generación de imágenes.</div>
 <p>La suscripción se paga con tarjeta a través de Stripe y se puede cancelar cuando quieras. El cargo aparece en tu extracto como TEJO BOT.</p>
+<p><label>ID de tu servidor de Discord<br><input id="servidor" inputmode="numeric" placeholder="Pega aquí el ID de tu servidor"></label></p>
+<p>Si llegaste desde el cartelito de Tejo, el ID ya viene puesto. Si no, en Discord: ajustes, Avanzado, Modo desarrollador, y clic derecho en tu servidor, Copiar ID.</p>
+<p><a class="boton" id="pago-lite" href="https://buy.stripe.com/aFa7sK0I84N157ZcbU5sA00">Suscribir Lite — 2 €/mes</a>
+<a class="boton" id="pago-pro" href="https://buy.stripe.com/14A00iduU5R51VN7VE5sA01">Suscribir Pro — 6 €/mes</a></p>
+<script>
+const campo=document.getElementById('servidor');
+const puesto=new URLSearchParams(location.search).get('servidor');
+if(puesto)campo.value=puesto;
+function actualizar(){
+  const id=campo.value.trim();
+  for(const [el,base] of [['pago-lite','https://buy.stripe.com/aFa7sK0I84N157ZcbU5sA00'],['pago-pro','https://buy.stripe.com/14A00iduU5R51VN7VE5sA01']]){
+    document.getElementById(el).href=id?base+'?client_reference_id='+encodeURIComponent(id):base;
+  }
+}
+campo.addEventListener('input',actualizar);actualizar();
+</script>
 </section>
 <section><h2>Contacto</h2>
 <p>Para soporte o dudas sobre un cargo: <a href="mailto:layla@silvafernandez.com">layla@silvafernandez.com</a></p>
